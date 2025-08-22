@@ -1,0 +1,15 @@
+targets:
+  $default:
+    builders:
+      task_1|summary:
+        generate_for:
+          - pubspec.yaml
+
+builders:
+  summary:
+    import: "package:task_1/builder/summary_builder.dart"
+    builder_factories: ["summaryBuilder"]
+    build_extensions: {"\$package\$": ["summary.g"]}
+    auto_apply: root_package
+    build_to: source
+    required_inputs: ["pubspec.yaml"]

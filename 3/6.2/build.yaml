@@ -1,0 +1,15 @@
+targets:
+  $default:
+    builders:
+      task_2|serialization:
+        generate_for:
+          - lib/*.dart
+
+builders:
+  serialization:
+    import: "package:task_2/serialization_generator.dart"
+    builder_factories: ["serializationBuilder"]
+    build_extensions: {".dart": [".my.dart"]}
+    auto_apply: dependents
+    build_to: source
+    applies_builders: ["source_gen|combining_builder"]
